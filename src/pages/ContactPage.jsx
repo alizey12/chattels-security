@@ -21,9 +21,9 @@ export default function ContactPage() {
 
   const validate = () => {
     const e = {};
-    if (!form.name.trim())                              e.name    = "Required";
-    if (!form.email.trim() || !/\S+@\S+\.\S+/.test(form.email)) e.email = "Valid email required";
-    if (!form.message.trim())                           e.message = "Required";
+    if (!form.name.trim())                                       e.name    = "Required";
+    if (!form.email.trim() || !/\S+@\S+\.\S+/.test(form.email)) e.email   = "Valid email required";
+    if (!form.message.trim())                                    e.message = "Required";
     return e;
   };
 
@@ -40,7 +40,7 @@ export default function ContactPage() {
     borderRadius: 4,
     fontFamily: "'DM Sans', sans-serif", fontSize: 15, color: BLACK,
     background: OFF,
-    transition: "border-color 0.2s, box-shadow 0.2s",
+    transition: "border-color 0.2s",
   });
 
   const updateField = (key, val) => setForm({ ...form, [key]: val });
@@ -55,6 +55,42 @@ export default function ContactPage() {
 
   return (
     <div style={{ paddingTop: 68 }}>
+      <style>{`
+        @media (max-width: 768px) {
+          .contact-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
+          .form-row { grid-template-columns: 1fr !important; }
+          .form-box { padding: 24px !important; }
+        }
+        /* ── Tablet (768px – 1024px) ── */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .contact-grid  { grid-template-columns: 1fr 1.2fr !important; gap: 32px !important; }
+  .footer-grid   { grid-template-columns: 1fr 1fr !important; gap: 32px !important; }
+  .why-grid      { gap: 36px !important; }
+}
+
+/* ── Mobile (under 768px) ── */
+@media (max-width: 768px) {
+  .contact-grid  { grid-template-columns: 1fr !important; gap: 28px !important; }
+  .footer-grid   { grid-template-columns: 1fr 1fr !important; gap: 24px !important; }
+  .why-grid      { grid-template-columns: 1fr !important; gap: 32px !important; }
+  .stats-grid    { grid-template-columns: repeat(2,1fr) !important; }
+  .about-grid    { grid-template-columns: 1fr !important; gap: 32px !important; }
+  .form-row      { grid-template-columns: 1fr !important; }
+  .form-box      { padding: 24px !important; }
+}
+
+/* ── Small mobile (under 480px) ── */
+@media (max-width: 480px) {
+  .stats-grid      { grid-template-columns: repeat(2,1fr) !important; }
+  .hero-img-mobile { height: 200px !important; }
+  .form-box        { padding: 16px !important; }
+}
+
+/* ── Large screens (1400px+) ── */
+@media (min-width: 1400px) {
+  .wide-container { max-width: 1380px !important; }
+}
+      `}</style>
 
       {/* Page header */}
       <div style={{ background: G, padding: "64px 24px 56px" }}>
@@ -69,7 +105,7 @@ export default function ContactPage() {
           </p>
           <h1 style={{
             fontFamily: "'Libre Baskerville', serif",
-            fontSize: "clamp(30px,4.5vw,52px)", fontWeight: 700,
+            fontSize: "clamp(28px, 4.5vw, 52px)", fontWeight: 700,
             color: WHITE, maxWidth: 520, lineHeight: 1.18,
           }}>
             Let's Talk About Your Security
@@ -77,12 +113,17 @@ export default function ContactPage() {
         </div>
       </div>
 
-      <Section>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1.8fr", gap: 60, alignItems: "start" }}>
+      <Section> <div className="contact-grid" style={{
+          display: "grid", gridTemplateColumns: "1fr 1.8fr",
+          gap: 60, alignItems: "start",
+        }}>
 
           {/* ── Contact info panel ── */}
           <div>
-            <h2 style={{ fontFamily: "'Libre Baskerville', serif", fontSize: 24, fontWeight: 700, color: BLACK, marginBottom: 28 }}>
+            <h2 style={{
+              fontFamily: "'Libre Baskerville', serif",
+              fontSize: 24, fontWeight: 700, color: BLACK, marginBottom: 28,
+            }}>
               Contact Information
             </h2>
 
@@ -93,7 +134,10 @@ export default function ContactPage() {
               }}>
                 <span style={{ fontSize: 20, marginTop: 1 }}>{c.icon}</span>
                 <div>
-                  <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 11, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: G, marginBottom: 3 }}>
+                  <div style={{
+                    fontFamily: "'DM Sans', sans-serif", fontSize: 11, fontWeight: 700,
+                    letterSpacing: "0.14em", textTransform: "uppercase", color: G, marginBottom: 3,
+                  }}>
                     {c.label}
                   </div>
                   {c.link ? (
@@ -102,18 +146,14 @@ export default function ContactPage() {
                         {c.value}
                       </div>
                       
-                       <a href={c.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        <a href={c.link} target="_blank" rel="noopener noreferrer"
                         style={{
-                          fontFamily: "'DM Sans', sans-serif",
-                          fontSize: 12, fontWeight: 600,
+                          fontFamily: "'DM Sans', sans-serif", fontSize: 12, fontWeight: 600,
                           color: G, textDecoration: "none",
                           display: "inline-flex", alignItems: "center", gap: 4,
                         }}
                         onMouseEnter={(e) => (e.currentTarget.style.textDecoration = "underline")}
-                        onMouseLeave={(e) => (e.currentTarget.style.textDecoration = "none")}
-                      >
+                        onMouseLeave={(e) => (e.currentTarget.style.textDecoration = "none")}>
                         Get Directions →
                       </a>
                     </div>
@@ -143,9 +183,11 @@ export default function ContactPage() {
           </div>
 
           {/* ── Contact form ── */}
-          <div style={{ background: OFF, border: "1px solid #e4ede8", borderRadius: 8, padding: "36px" }}>
+          <div className="form-box" style={{
+            background: OFF, border: "1px solid #e4ede8",
+            borderRadius: 8, padding: "36px",
+          }}>
             {done ? (
-              /* Success state */
               <div style={{ textAlign: "center", padding: "40px 0" }}>
                 <div style={{
                   width: 64, height: 64, borderRadius: "50%",
@@ -157,7 +199,10 @@ export default function ContactPage() {
                 <h3 style={{ fontFamily: "'Libre Baskerville', serif", fontSize: 24, color: BLACK, marginBottom: 12 }}>
                   Message Received
                 </h3>
-                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 15, color: MUTED, lineHeight: 1.7, maxWidth: 340, margin: "0 auto 28px" }}>
+                <p style={{
+                  fontFamily: "'DM Sans', sans-serif", fontSize: 15, color: MUTED,
+                  lineHeight: 1.7, maxWidth: 340, margin: "0 auto 28px",
+                }}>
                   Thank you for contacting Chattels Security &amp; Services. A member of our team
                   will be in touch within 24 hours.
                 </p>
@@ -173,21 +218,22 @@ export default function ContactPage() {
                 </button>
               </div>
             ) : (
-              /* Form fields */
               <>
-                <h2 style={{ fontFamily: "'Libre Baskerville', serif", fontSize: 22, fontWeight: 700, color: BLACK, marginBottom: 26 }}>
+                <h2 style={{
+                  fontFamily: "'Libre Baskerville', serif",
+                  fontSize: 22, fontWeight: 700, color: BLACK, marginBottom: 26,
+                }}>
                   Send Us a Message
                 </h2>
 
-                {/* Row: Name + Company */}
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 16 }}>
+                {/* Name + Company */}
+                <div className="form-row" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 16 }}>
                   <div>
                     <label style={labelStyle}>Full Name *</label>
                     <input
                       value={form.name}
                       onChange={(e) => { updateField("name", e.target.value); clearError("name"); }}
-                      style={fieldStyle("name")}
-                      placeholder="John Smith"
+                      style={fieldStyle("name")} placeholder="John Smith"
                     />
                     {errors.name && <div style={{ color: "#e74c3c", fontSize: 11, marginTop: 3 }}>{errors.name}</div>}
                   </div>
@@ -196,21 +242,19 @@ export default function ContactPage() {
                     <input
                       value={form.company}
                       onChange={(e) => updateField("company", e.target.value)}
-                      style={fieldStyle("company")}
-                      placeholder="Company name"
+                      style={fieldStyle("company")} placeholder="Company name"
                     />
                   </div>
                 </div>
 
-                {/* Row: Email + Phone */}
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 16 }}>
+                {/* Email + Phone */}
+                <div className="form-row" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 16 }}>
                   <div>
                     <label style={labelStyle}>Email *</label>
                     <input
                       value={form.email}
                       onChange={(e) => { updateField("email", e.target.value); clearError("email"); }}
-                      style={fieldStyle("email")}
-                      placeholder="you@company.com"
+                      style={fieldStyle("email")} placeholder="you@company.com"
                     />
                     {errors.email && <div style={{ color: "#e74c3c", fontSize: 11, marginTop: 3 }}>{errors.email}</div>}
                   </div>
@@ -219,13 +263,12 @@ export default function ContactPage() {
                     <input
                       value={form.phone}
                       onChange={(e) => updateField("phone", e.target.value)}
-                      style={fieldStyle("phone")}
-                      placeholder="020 XXXX XXXX"
+                      style={fieldStyle("phone")} placeholder="020 XXXX XXXX"
                     />
                   </div>
                 </div>
 
-                {/* Service dropdown */}
+                {/* Service */}
                 <div style={{ marginBottom: 16 }}>
                   <label style={labelStyle}>Select Service Type</label>
                   <select
@@ -246,17 +289,15 @@ export default function ContactPage() {
                     onChange={(e) => { updateField("message", e.target.value); clearError("message"); }}
                     rows={5}
                     style={{ ...fieldStyle("message"), resize: "vertical" }}
-                    placeholder="Describe your security requirements, site details, or any questions…"
+                    placeholder="Describe your security requirements…"
                   />
                   {errors.message && <div style={{ color: "#e74c3c", fontSize: 11, marginTop: 3 }}>{errors.message}</div>}
                 </div>
 
-                {/* Submit */}
                 <button
                   onClick={submit}
                   style={{
-                    width: "100%", background: G,
-                    border: "none", cursor: "pointer",
+                    width: "100%", background: G, border: "none", cursor: "pointer",
                     padding: "14px 0", borderRadius: 4,
                     fontFamily: "'DM Sans', sans-serif",
                     fontSize: 15, fontWeight: 700, letterSpacing: "0.04em",
@@ -271,7 +312,10 @@ export default function ContactPage() {
             )}
           </div>
         </div>
-      </Section>
+       
+        </Section>
+       
+      
     </div>
   );
 }

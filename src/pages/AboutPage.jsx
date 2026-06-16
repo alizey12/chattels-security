@@ -18,6 +18,40 @@ const ACCREDITATIONS = [
 export default function AboutPage() {
   return (
     <div style={{ paddingTop: 68 }}>
+      <style>{`
+        @media (max-width: 768px) {
+          .about-grid { grid-template-columns: 1fr !important; gap: 36px !important; }
+        }
+        /* ── Tablet (768px – 1024px) ── */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .contact-grid  { grid-template-columns: 1fr 1.2fr !important; gap: 32px !important; }
+  .footer-grid   { grid-template-columns: 1fr 1fr !important; gap: 32px !important; }
+  .why-grid      { gap: 36px !important; }
+}
+
+/* ── Mobile (under 768px) ── */
+@media (max-width: 768px) {
+  .contact-grid  { grid-template-columns: 1fr !important; gap: 28px !important; }
+  .footer-grid   { grid-template-columns: 1fr 1fr !important; gap: 24px !important; }
+  .why-grid      { grid-template-columns: 1fr !important; gap: 32px !important; }
+  .stats-grid    { grid-template-columns: repeat(2,1fr) !important; }
+  .about-grid    { grid-template-columns: 1fr !important; gap: 32px !important; }
+  .form-row      { grid-template-columns: 1fr !important; }
+  .form-box      { padding: 24px !important; }
+}
+
+/* ── Small mobile (under 480px) ── */
+@media (max-width: 480px) {
+  .stats-grid      { grid-template-columns: repeat(2,1fr) !important; }
+  .hero-img-mobile { height: 200px !important; }
+  .form-box        { padding: 16px !important; }
+}
+
+/* ── Large screens (1400px+) ── */
+@media (min-width: 1400px) {
+  .wide-container { max-width: 1380px !important; }
+}
+      `}</style>
 
       {/* Page header */}
       <div style={{ background: G, padding: "64px 24px 56px" }}>
@@ -32,7 +66,7 @@ export default function AboutPage() {
           </p>
           <h1 style={{
             fontFamily: "'Libre Baskerville', serif",
-            fontSize: "clamp(30px,4.5vw,52px)", fontWeight: 700,
+            fontSize: "clamp(28px, 4.5vw, 52px)", fontWeight: 700,
             color: WHITE, maxWidth: 560, lineHeight: 1.18,
           }}>
             A Trusted Name in Professional Security
@@ -42,12 +76,15 @@ export default function AboutPage() {
 
       {/* Story + Values */}
       <Section>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 72, alignItems: "start" }}>
+        <div className="about-grid" style={{
+          display: "grid", gridTemplateColumns: "1fr 1fr",
+          gap: 72, alignItems: "start",
+        }}>
           <div>
             <SectionLabel>Our Story</SectionLabel>
             <h2 style={{
               fontFamily: "'Libre Baskerville', serif",
-              fontSize: "clamp(22px,2.5vw,32px)", fontWeight: 700,
+              fontSize: "clamp(20px, 2.5vw, 32px)", fontWeight: 700,
               color: BLACK, marginBottom: 20,
             }}>
               Built on trust, integrity and expertise
@@ -72,8 +109,12 @@ export default function AboutPage() {
               }}>
                 <span style={{ fontSize: 24, flexShrink: 0 }}>{v.icon}</span>
                 <div>
-                  <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 15, fontWeight: 700, color: BLACK, marginBottom: 4 }}>{v.title}</div>
-                  <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: MUTED, lineHeight: 1.7 }}>{v.desc}</div>
+                  <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 15, fontWeight: 700, color: BLACK, marginBottom: 4 }}>
+                    {v.title}
+                  </div>
+                  <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: MUTED, lineHeight: 1.7 }}>
+                    {v.desc}
+                  </div>
                 </div>
               </div>
             ))}
@@ -86,12 +127,12 @@ export default function AboutPage() {
         <SectionLabel>Credentials</SectionLabel>
         <h2 style={{
           fontFamily: "'Libre Baskerville', serif",
-          fontSize: "clamp(24px,3vw,36px)", fontWeight: 700,
+          fontSize: "clamp(22px, 3vw, 36px)", fontWeight: 700,
           color: BLACK, marginBottom: 44,
         }}>
           Accreditations &amp; Approvals
         </h2>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 16 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 16 }}>
           {ACCREDITATIONS.map((a) => (
             <div key={a.title} style={{
               background: WHITE,

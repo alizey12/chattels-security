@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import Logo from "./Logo";
-import { G, GL, WHITE } from "../constants/theme";
+import { G, WHITE } from "../constants/theme";
 
 const TABS = ["Home", "About", "Services", "Contact"];
 
@@ -17,33 +17,55 @@ export default function Navbar({ active, setActive }) {
   const navigate = (tab) => {
     setActive(tab);
     setMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
     <>
-      <nav
-  style={{
-    position: "fixed",
-    top: 0,
-    left: 0,
-    right: 0,
-    zIndex: 200,
-    background: "#0d5c22",
-    backdropFilter: "blur(10px)",
-    transition: "background 0.3s",
-    boxShadow: scrolled ? "0 2px 20px rgba(0,0,0,0.12)" : "none",
-  }}>
+      <style>{`
+        .desk-tabs { display: flex; }
+        .mob-ham   { display: none; }
+        .mob-menu  { display: none; }
+
+        @media (max-width: 768px) {
+          .desk-tabs { display: none !important; }
+          .mob-ham   { display: flex !important; }
+          .mob-menu  { display: block !important; }
+        }
+
+        .ham-btn span {
+          display: block; width: 24px; height: 2px;
+          background: ${WHITE}; border-radius: 2px;
+          transition: transform 0.25s, opacity 0.25s;
+        }
+        .ham-btn.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+        .ham-btn.open span:nth-child(2) { opacity: 0; }
+        .ham-btn.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+        @keyframes fadeDown {
+          from { opacity: 0; transform: translateY(-8px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+      `}</style>
+
+      <nav style={{
+        position: "fixed", top: 0, left: 0, right: 0, zIndex: 200,
+        background: "#0d5c22",
+        boxShadow: scrolled ? "0 2px 20px rgba(0,0,0,0.18)" : "none",
+        transition: "box-shadow 0.3s",
+      }}>
         <div style={{
           maxWidth: 1180, margin: "0 auto",
           padding: "0 24px", height: 68,
           display: "flex", alignItems: "center", justifyContent: "space-between",
         }}>
-          <div onClick={() => navigate("Home")}>
+          {/* Logo */}
+          <div onClick={() => navigate("Home")} style={{ cursor: "pointer" }}>
             <Logo size={38} dark />
           </div>
 
-          {/* Desktop tabs */}
-          <div className="desk-only" style={{ display: "flex", alignItems: "center", gap: 4 }}>
+          {/* Desktop nav */}
+          <div className="desk-tabs" style={{ alignItems: "center", gap: 4 }}>
             {TABS.map((tab) => (
               <button
                 key={tab}
@@ -64,8 +86,6 @@ export default function Navbar({ active, setActive }) {
                   <span style={{
                     position: "absolute", bottom: 0, left: 16, right: 16,
                     height: 2, background: WHITE, borderRadius: 2,
-                    animation: "slideRight 0.25s ease both",
-                    transformOrigin: "left",
                   }} />
                 )}
               </button>
@@ -74,14 +94,12 @@ export default function Navbar({ active, setActive }) {
             <button
               onClick={() => navigate("Contact")}
               style={{
-                marginLeft: 16,
-                background: WHITE,
+                marginLeft: 16, background: WHITE,
                 border: "none", cursor: "pointer",
                 padding: "10px 22px", borderRadius: 4,
                 fontFamily: "'DM Sans', sans-serif",
                 fontSize: 13, fontWeight: 700,
-                letterSpacing: "0.05em",
-                color: G,
+                letterSpacing: "0.05em", color: G,
                 transition: "opacity 0.2s",
               }}
               onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.88")}
@@ -91,14 +109,14 @@ export default function Navbar({ active, setActive }) {
             </button>
           </div>
 
-          {/* Mobile hamburger */}
+          {/* Hamburger */}
           <button
-            className={`mob-only ham${menuOpen ? " open" : ""}`}
+            className={`mob-ham ham-btn${menuOpen ? " open" : ""}`}
             onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Menu"
+            aria-label="Toggle menu"
             style={{
               background: "none", border: "none", cursor: "pointer",
-              display: "flex", flexDirection: "column", gap: 6, padding: 4,
+              display: "none", flexDirection: "column", gap: 6, padding: 4,
             }}
           >
             <span /><span /><span />
@@ -106,16 +124,16 @@ export default function Navbar({ active, setActive }) {
         </div>
       </nav>
 
-      {/* Mobile dropdown menu */}
+      {/* Mobile dropdown */}
       {menuOpen && (
         <div
-          className="mob-only"
+          className="mob-menu"
           style={{
             position: "fixed", top: 68, left: 0, right: 0, zIndex: 199,
-            background: G,
+            background: "#0d5c22",
             borderTop: "1px solid rgba(255,255,255,0.15)",
             padding: "12px 0 20px",
-            animation: "fadeIn 0.2s ease",
+            animation: "fadeDown 0.2s ease",
           }}
         >
           {TABS.map((tab) => (
@@ -128,8 +146,7 @@ export default function Navbar({ active, setActive }) {
                 border: "none", cursor: "pointer",
                 padding: "14px 28px", textAlign: "left",
                 fontFamily: "'DM Sans', sans-serif",
-                fontSize: 16, fontWeight: 600,
-                color: WHITE,
+                fontSize: 16, fontWeight: 600, color: WHITE,
                 borderLeft: active === tab ? `3px solid ${WHITE}` : "3px solid transparent",
               }}
             >

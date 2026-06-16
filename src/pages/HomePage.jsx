@@ -20,142 +20,205 @@ const WHY_ITEMS = [
 export default function HomePage({ setActive }) {
   return (
     <div>
-      {/* ── Hero ─────────────────────────────────────────────────────────── */}
-      <div style={{
-        background: `linear-gradient(160deg, ${BLACK} 0%, ${CHARCOAL} 100%)`,
-        minHeight: "92vh",
-        display: "flex", alignItems: "center",
-        position: "relative", overflow: "hidden",
+<style>{`
+  .hero-wedge  { display: block; }
+  .hero-img    { display: block; }
+  .hero-img-mobile { display: none; }
+
+  @media (max-width: 768px) {
+    .hero-wedge      { display: none !important; }
+    .hero-img        { display: none !important; }
+    .hero-img-mobile {
+      display: block !important;
+      width: 100% !important;
+      height: 280px !important;
+      object-fit: cover !important;
+      object-position: center top !important;
+    }
+    .hero-content { padding: 48px 24px 44px !important; }
+    .why-grid     { grid-template-columns: 1fr !important; gap: 32px !important; }
+    .stats-grid   { grid-template-columns: repeat(2,1fr) !important; }
+  }
+
+  @media (max-width: 480px) {
+    .hero-img-mobile { height: 450px !important; }
+    .stats-grid      { grid-template-columns: repeat(2,1fr) !important; }
+  }
+  /* ── Tablet (768px – 1024px) ── */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .contact-grid  { grid-template-columns: 1fr 1.2fr !important; gap: 32px !important; }
+  .footer-grid   { grid-template-columns: 1fr 1fr !important; gap: 32px !important; }
+  .why-grid      { gap: 36px !important; }
+}
+
+/* ── Mobile (under 768px) ── */
+@media (max-width: 768px) {
+  .contact-grid  { grid-template-columns: 1fr !important; gap: 28px !important; }
+  .footer-grid   { grid-template-columns: 1fr 1fr !important; gap: 24px !important; }
+  .why-grid      { grid-template-columns: 1fr !important; gap: 32px !important; }
+  .stats-grid    { grid-template-columns: repeat(2,1fr) !important; }
+  .about-grid    { grid-template-columns: 1fr !important; gap: 32px !important; }
+  .form-row      { grid-template-columns: 1fr !important; }
+  .form-box      { padding: 24px !important; }
+}
+
+/* ── Small mobile (under 480px) ── */
+@media (max-width: 480px) {
+  .stats-grid      { grid-template-columns: repeat(2,1fr) !important; }
+  .hero-img-mobile { height: 200px !important; }
+  .form-box        { padding: 16px !important; }
+}
+
+/* ── Large screens (1400px+) ── */
+@media (min-width: 1400px) {
+  .wide-container { max-width: 1380px !important; }
+}
+`}</style>
+
+{/* ── Hero ── */}
+<div style={{
+  background: `linear-gradient(160deg, ${BLACK} 0%, ${CHARCOAL} 100%)`,
+  minHeight: "92vh",
+  display: "flex", alignItems: "center",
+  position: "relative", overflow: "hidden",
+}}>
+  {/* Green wedge — desktop only */}
+  <div className="hero-wedge" style={{
+    position: "absolute", right: 0, top: 0, bottom: 0, width: "42%",
+    background: G,
+    clipPath: "polygon(12% 0, 100% 0, 100% 100%, 0% 100%)",
+    opacity: 0.9,
+  }} />
+
+  {/* Hero image — desktop wedge */}
+  <img
+    className="hero-img"
+    src={sf}
+    alt="Security professional"
+    style={{
+      position: "absolute", right: 0, top: 0,
+      width: "42%", height: "100%",
+      objectFit: "cover",
+      clipPath: "polygon(12% 0, 100% 0, 100% 100%, 0% 100%)",
+      zIndex: 1, opacity: 0.85,
+    }}
+  />
+
+  {/* Dot overlay */}
+  <div style={{
+    position: "absolute", inset: 0,
+    backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px)",
+    backgroundSize: "32px 32px",
+    zIndex: 1,
+  }} />
+
+  {/* Hero content */}
+  <div className="hero-content" style={{
+    maxWidth: 1180, margin: "0 auto",
+    padding: "80px 24px 60px",
+    position: "relative", zIndex: 2, width: "100%",
+    boxSizing: "border-box",
+  }}>
+    <div style={{ maxWidth: 580 }}>
+      {/* Badge */}
+      <div className="fade-up" style={{
+        display: "inline-flex", alignItems: "center", gap: 8,
+        background: "rgba(42,157,92,0.2)",
+        border: "1px solid rgba(42,157,92,0.4)",
+        borderRadius: 3, padding: "5px 14px", marginBottom: 28,
       }}>
-        {/* Green wedge base */}
-        <div style={{
-          position: "absolute", right: 0, top: 0, bottom: 0, width: "42%",
-          background: G,
-          clipPath: "polygon(12% 0, 100% 0, 100% 100%, 0% 100%)",
-          opacity: 0.9,
-        }} />
-
-        {/* Hero image — clipped to the same wedge shape */}
-        <img
-          src={sf}
-          alt="Hero visual"
-          style={{
-            position: "absolute",
-            right: 0,
-            top: 0,
-            width: "42%",
-            height: "100%",
-            objectFit: "cover",
-            clipPath: "polygon(12% 0, 100% 0, 100% 100%, 0% 100%)",
-            zIndex: 1,
-            opacity: 0.85,
-          }}
-        />
-
-        {/* Dot pattern overlay */}
-        <div style={{
-          position: "absolute", inset: 0,
-          backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px)",
-          backgroundSize: "32px 32px",
-        }} />
-
-        {/* Hero content */}
-        <div style={{
-          maxWidth: 1180, margin: "0 auto",
-          padding: "60px 24px",
-          position: "relative", zIndex: 2, width: "100%",
+        <span style={{ width: 6, height: 6, borderRadius: "50%", background: GL, flexShrink: 0 }} />
+        <span style={{
+          fontFamily: "'DM Sans', sans-serif",
+          fontSize: 11, fontWeight: 600,
+          letterSpacing: "0.18em", color: GL, textTransform: "uppercase",
         }}>
-          <div style={{ maxWidth: 580 }}>
-            {/* Badge */}
-            <div className="fade-up" style={{
-              display: "inline-flex", alignItems: "center", gap: 8,
-              background: "rgba(42,157,92,0.2)",
-              border: "1px solid rgba(42,157,92,0.4)",
-              borderRadius: 3, padding: "5px 14px", marginTop: 28,marginBottom: 28,
-            }}>
-              <span style={{ width: 6, height: 6, borderRadius: "50%", background: GL, flexShrink: 0 }} />
-              <span style={{
-                fontFamily: "'DM Sans', sans-serif",
-                fontSize: 11, fontWeight: 600,
-                letterSpacing: "0.18em", color: GL, textTransform: "uppercase",
-              }}>
-                SIA ACS Approved Contractor
-              </span>
-            </div>
-
-            <h1 className="fade-up-2" style={{
-              fontFamily: "'Libre Baskerville', serif",
-              fontSize: "clamp(36px,5.5vw,64px)",
-              fontWeight: 700, color: WHITE,
-              lineHeight: 1.12, marginBottom: 22,
-            }}>
-              Professional<br />Security Services<br />
-              <span style={{ color: GL }}>You Can Trust</span>
-            </h1>
-
-            <p className="fade-up-3" style={{
-              fontFamily: "'DM Sans', sans-serif",
-              fontSize: 17, fontWeight: 400,
-              color: "rgba(255,255,255,0.65)",
-              lineHeight: 1.8, marginBottom: 38, maxWidth: 480,
-            }}>
-              Chattels Security &amp; Services is a leading SIA-accredited provider of integrated
-              security solutions across London and the Home Counties.
-            </p>
-
-            <div className="fade-up-4" style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-              <button
-                onClick={() => setActive("Services")}
-                style={{
-                  background: G, border: `2px solid ${G}`,
-                  cursor: "pointer", padding: "13px 30px", borderRadius: 4,
-                  fontFamily: "'DM Sans', sans-serif",
-                  fontSize: 14, fontWeight: 700,
-                  letterSpacing: "0.04em", color: WHITE,
-                  transition: "background 0.2s",
-                }}
-                onMouseEnter={(e) => (e.currentTarget.style.background = GL)}
-                onMouseLeave={(e) => (e.currentTarget.style.background = G)}
-              >
-                Our Services
-              </button>
-              <button
-                onClick={() => setActive("Contact")}
-                style={{
-                  background: "transparent",
-                  border: "2px solid rgba(255,255,255,0.4)",
-                  cursor: "pointer", padding: "13px 30px", borderRadius: 4,
-                  fontFamily: "'DM Sans', sans-serif",
-                  fontSize: 14, fontWeight: 600,
-                  letterSpacing: "0.04em", color: WHITE,
-                  transition: "border-color 0.2s",
-                }}
-                onMouseEnter={(e) => (e.currentTarget.style.borderColor = WHITE)}
-                onMouseLeave={(e) => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.4)")}
-              >
-                Get a Quote →
-              </button>
-            </div>
-          </div>
-        </div>
+          SIA ACS Approved Contractor
+        </span>
       </div>
 
-      {/* ── Stats bar ────────────────────────────────────────────────────── */}
+      <h1 className="fade-up-2" style={{
+        fontFamily: "'Libre Baskerville', serif",
+        fontSize: "clamp(32px, 5.5vw, 64px)",
+        fontWeight: 700, color: WHITE,
+        lineHeight: 1.12, marginBottom: 22,
+      }}>
+        Professional<br />Security Services<br />
+        <span style={{ color: GL }}>You Can Trust</span>
+      </h1>
+
+      <p className="fade-up-3" style={{
+        fontFamily: "'DM Sans', sans-serif",
+        fontSize: 16, fontWeight: 400,
+        color: "rgba(255,255,255,0.65)",
+        lineHeight: 1.8, marginBottom: 38, maxWidth: 480,
+      }}>
+        Chattels Security &amp; Services is a leading SIA-accredited provider of integrated
+        security solutions across London and the Home Counties.
+      </p>
+
+      <div className="fade-up-4" style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+        <button
+          onClick={() => setActive("Services")}
+          style={{
+            background: G, border: `2px solid ${G}`,
+            cursor: "pointer", padding: "13px 30px", borderRadius: 4,
+            fontFamily: "'DM Sans', sans-serif",
+            fontSize: 14, fontWeight: 700,
+            letterSpacing: "0.04em", color: WHITE,
+            transition: "background 0.2s",
+          }}
+          onMouseEnter={(e) => (e.currentTarget.style.background = GL)}
+          onMouseLeave={(e) => (e.currentTarget.style.background = G)}
+        >
+          Our Services
+        </button>
+        <button
+          onClick={() => setActive("Contact")}
+          style={{
+            background: "transparent",
+            border: "2px solid rgba(255,255,255,0.4)",
+            cursor: "pointer", padding: "13px 30px", borderRadius: 4,
+            fontFamily: "'DM Sans', sans-serif",
+            fontSize: 14, fontWeight: 600,
+            letterSpacing: "0.04em", color: WHITE,
+            transition: "border-color 0.2s",
+          }}
+          onMouseEnter={(e) => (e.currentTarget.style.borderColor = WHITE)}
+          onMouseLeave={(e) => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.4)")}
+        >
+          Get a Quote →
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+{/* ── Mobile image — sits OUTSIDE hero, below it ── */}
+<img
+  className="hero-img-mobile"
+  src={sf}
+  alt="Security professional"
+  style={{ display: "none" }}
+/>
+
+      {/* ── Stats bar ── */}
       <div style={{ background: G }}>
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 24px" }}>
-          <div style={{
+          <div className="stats-grid" style={{
             display: "grid", gridTemplateColumns: "repeat(4,1fr)",
             borderLeft: "1px solid rgba(255,255,255,0.15)",
           }}>
             {STATS.map((stat) => (
               <div key={stat.n} style={{
-                padding: "28px 24px",
+                padding: "24px 16px",
                 borderRight: "1px solid rgba(255,255,255,0.15)",
+                borderBottom: "1px solid rgba(255,255,255,0.15)",
                 textAlign: "center",
               }}>
                 <div style={{
                   fontFamily: "'Libre Baskerville', serif",
-                  fontSize: 28, fontWeight: 700, color: WHITE,
+                  fontSize: "clamp(20px, 3vw, 28px)", fontWeight: 700, color: WHITE,
                 }}>
                   {stat.n}
                 </div>
@@ -173,17 +236,17 @@ export default function HomePage({ setActive }) {
         </div>
       </div>
 
-      {/* ── Service highlights ────────────────────────────────────────────── */}
+      {/* ── Service highlights ── */}
       <Section bg={OFF}>
         <SectionLabel>Core Services</SectionLabel>
         <h2 style={{
           fontFamily: "'Libre Baskerville', serif",
-          fontSize: "clamp(26px,3.5vw,40px)", fontWeight: 700,
+          fontSize: "clamp(24px, 3.5vw, 40px)", fontWeight: 700,
           color: BLACK, marginBottom: 48, maxWidth: 520,
         }}>
           Comprehensive Security Solutions
         </h2>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: 2 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 2 }}>
           {HERO_SERVICES.map((service) => (
             <div
               key={service.label}
@@ -237,14 +300,17 @@ export default function HomePage({ setActive }) {
         </div>
       </Section>
 
-      {/* ── Why us ───────────────────────────────────────────────────────── */}
+      {/* ── Why us ── */}
       <Section>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64, alignItems: "center" }}>
+        <div className="why-grid" style={{
+          display: "grid", gridTemplateColumns: "1fr 1fr",
+          gap: 64, alignItems: "center",
+        }}>
           <div>
             <SectionLabel>Why Choose CSS</SectionLabel>
             <h2 style={{
               fontFamily: "'Libre Baskerville', serif",
-              fontSize: "clamp(24px,3vw,36px)", fontWeight: 700,
+              fontSize: "clamp(22px, 3vw, 36px)", fontWeight: 700,
               color: BLACK, marginBottom: 24,
             }}>
               Security you can rely on — day and night
@@ -280,7 +346,7 @@ export default function HomePage({ setActive }) {
             <div style={{ fontFamily: "'Libre Baskerville', serif", fontSize: 22, fontWeight: 700, marginBottom: 8 }}>
               Emergency Line
             </div>
-            <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 34, fontWeight: 700, marginBottom: 4 }}>
+            <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "clamp(24px, 4vw, 34px)", fontWeight: 700, marginBottom: 4 }}>
               020 3375 6038
             </div>
             <div style={{

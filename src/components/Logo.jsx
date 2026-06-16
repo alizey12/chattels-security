@@ -3,44 +3,31 @@ import ChatLogo from "../imgs/Chattelsss_1705917346cssfile2.png";
 
 export default function Logo({ size = 50, dark = false }) {
   return (
-    <div
-      style={{
-        display: "flex",
-        alignItems: "center",
-        gap: 12,
-        cursor: "pointer",
-      }}
-    >
-      {/* Scale logo with size prop */}
+    <div style={{ display: "flex", alignItems: "center", gap: 12, cursor: "pointer" }}>
       <img
         src={ChatLogo}
         alt="Chattels Logo"
-        style={{ width: "20%", height: "auto" }}
+        style={{ width: size, height: size, objectFit: "contain", flexShrink: 0 }}
       />
-
       <div>
-        <div
-          style={{
-            fontFamily: "'Libre Baskerville', serif",
-            fontSize: size * 0.38,
-            fontWeight: 700,
-            color: dark ? WHITE : G,
-            lineHeight: 1.15,
-            letterSpacing: "-0.01em",
-          }}
-        >
+        <div style={{
+          fontFamily: "'Libre Baskerville', serif",
+          fontSize: size * 0.38,
+          fontWeight: 700,
+          color: dark ? WHITE : G,
+          lineHeight: 1.15,
+          letterSpacing: "-0.01em",
+        }}>
           Chattels
         </div>
-        <div
-          style={{
-            fontFamily: "'DM Sans', sans-serif",
-            fontSize: size * 0.22,
-            color: dark ? "rgba(255,255,255,0.6)" : MUTED,
-            letterSpacing: "0.18em",
-            textTransform: "uppercase",
-            fontWeight: 500,
-          }}
-        >
+        <div style={{
+          fontFamily: "'DM Sans', sans-serif",
+          fontSize: size * 0.22,
+          color: dark ? "rgba(255,255,255,0.6)" : MUTED,
+          letterSpacing: "0.18em",
+          textTransform: "uppercase",
+          fontWeight: 500,
+        }}>
           Security &amp; Services
         </div>
       </div>

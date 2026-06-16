@@ -3,7 +3,10 @@ import { G, WHITE } from "../constants/theme";
 export function Section({ children, bg = WHITE, style: extraStyle = {} }) {
   return (
     <section style={{ background: bg, ...extraStyle }}>
-      <div style={{ maxWidth: 1180, margin: "0 auto", padding: "80px 24px" }}>
+      <div style={{
+        maxWidth: 1180, margin: "0 auto",
+        padding: "60px 24px",
+      }}>
         {children}
       </div>
     </section>

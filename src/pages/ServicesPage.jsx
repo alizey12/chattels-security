@@ -11,6 +11,40 @@ export default function ServicesPage() {
 
   return (
     <div style={{ paddingTop: 68 }}>
+      <style>{`
+        @media (max-width: 480px) {
+          .service-search { max-width: 100% !important; }
+        }
+        /* ── Tablet (768px – 1024px) ── */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .contact-grid  { grid-template-columns: 1fr 1.2fr !important; gap: 32px !important; }
+  .footer-grid   { grid-template-columns: 1fr 1fr !important; gap: 32px !important; }
+  .why-grid      { gap: 36px !important; }
+}
+
+/* ── Mobile (under 768px) ── */
+@media (max-width: 768px) {
+  .contact-grid  { grid-template-columns: 1fr !important; gap: 28px !important; }
+  .footer-grid   { grid-template-columns: 1fr 1fr !important; gap: 24px !important; }
+  .why-grid      { grid-template-columns: 1fr !important; gap: 32px !important; }
+  .stats-grid    { grid-template-columns: repeat(2,1fr) !important; }
+  .about-grid    { grid-template-columns: 1fr !important; gap: 32px !important; }
+  .form-row      { grid-template-columns: 1fr !important; }
+  .form-box      { padding: 24px !important; }
+}
+
+/* ── Small mobile (under 480px) ── */
+@media (max-width: 480px) {
+  .stats-grid      { grid-template-columns: repeat(2,1fr) !important; }
+  .hero-img-mobile { height: 200px !important; }
+  .form-box        { padding: 16px !important; }
+}
+
+/* ── Large screens (1400px+) ── */
+@media (min-width: 1400px) {
+  .wide-container { max-width: 1380px !important; }
+}
+      `}</style>
 
       {/* Page header */}
       <div style={{ background: G, padding: "64px 24px 56px" }}>
@@ -25,12 +59,15 @@ export default function ServicesPage() {
           </p>
           <h1 style={{
             fontFamily: "'Libre Baskerville', serif",
-            fontSize: "clamp(30px,4.5vw,52px)", fontWeight: 700,
+            fontSize: "clamp(28px, 4.5vw, 52px)", fontWeight: 700,
             color: WHITE, maxWidth: 580, lineHeight: 1.18, marginBottom: 24,
           }}>
             A Complete Range of Security &amp; Support Services
           </h1>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 16, color: "rgba(255,255,255,0.7)", maxWidth: 520, lineHeight: 1.75 }}>
+          <p style={{
+            fontFamily: "'DM Sans', sans-serif", fontSize: 16,
+            color: "rgba(255,255,255,0.7)", maxWidth: 520, lineHeight: 1.75,
+          }}>
             From front-of-house security to specialist healthcare roles — every service is
             delivered by vetted, SIA-licensed professionals.
           </p>
@@ -42,12 +79,12 @@ export default function ServicesPage() {
         <SectionLabel>Service Categories</SectionLabel>
         <h2 style={{
           fontFamily: "'Libre Baskerville', serif",
-          fontSize: "clamp(22px,3vw,34px)", fontWeight: 700,
+          fontSize: "clamp(20px, 3vw, 34px)", fontWeight: 700,
           color: BLACK, marginBottom: 40,
         }}>
           What We Provide
         </h2>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(320px,1fr))", gap: 20 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20 }}>
           {SERVICE_CATEGORIES.map((cat) => (
             <div
               key={cat.title}
@@ -85,20 +122,23 @@ export default function ServicesPage() {
         </div>
       </Section>
 
-      {/* Full service directory with search */}
+      {/* Full service directory */}
       <Section>
         <SectionLabel>Full Directory</SectionLabel>
         <h2 style={{
           fontFamily: "'Libre Baskerville', serif",
-          fontSize: "clamp(22px,3vw,34px)", fontWeight: 700,
+          fontSize: "clamp(20px, 3vw, 34px)", fontWeight: 700,
           color: BLACK, marginBottom: 24,
         }}>
           All Service Types
         </h2>
 
-        {/* Search input */}
-        <div style={{ position: "relative", maxWidth: 400, marginBottom: 36 }}>
-          <span style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: MUTED, fontSize: 16 }}>
+        {/* Search */}
+        <div className="service-search" style={{ position: "relative", maxWidth: 400, marginBottom: 36 }}>
+          <span style={{
+            position: "absolute", left: 14, top: "50%",
+            transform: "translateY(-50%)", color: MUTED, fontSize: 16,
+          }}>
             🔍
           </span>
           <input
@@ -115,7 +155,7 @@ export default function ServicesPage() {
         </div>
 
         {/* Service grid */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(240px,1fr))", gap: 10 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 10 }}>
           {filtered.map((s) => (
             <div
               key={s}
