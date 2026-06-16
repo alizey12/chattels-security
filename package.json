@@ -1,12 +1,12 @@
 {
   "name": "chattels-security",
   "version": "1.0.0",
-  "description": "Chattels Security &amp; Services website",
+  "description": "Chattels Security & Services website",
   "main": "index.js",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
+    "dev": "node node_modules/vite/bin/vite.js",
+    "build": "node node_modules/vite/bin/vite.js build",
+    "preview": "node node_modules/vite/bin/vite.js preview",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
