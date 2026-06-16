@@ -1,0 +1,42 @@
+import { useState, useEffect } from "react";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import HomePage from "./pages/HomePage";
+import AboutPage from "./pages/AboutPage";
+import ServicesPage from "./pages/ServicesPage";
+import ContactPage from "./pages/ContactPage";
+import globalCss from "./styles/globalCss";
+
+const PAGES = {
+  Home:     HomePage,
+  About:    AboutPage,
+  Services: ServicesPage,
+  Contact:  ContactPage,
+};
+
+export default function App() {
+  const [active, setActive] = useState("Home");
+
+  // Inject global CSS once
+  useEffect(() => {
+    const style = document.createElement("style");
+    style.textContent = globalCss;
+    document.head.appendChild(style);
+    return () => document.head.removeChild(style);
+  }, []);
+
+  // Scroll to top on page change
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [active]);
+
+  const Page = PAGES[active];
+
+  return (
+    <div style={{ minHeight: "100vh" }}>
+      <Navbar active={active} setActive={setActive} />
+      <Page setActive={setActive} />
+      <Footer setActive={setActive} />
+    </div>
+  );
+}
